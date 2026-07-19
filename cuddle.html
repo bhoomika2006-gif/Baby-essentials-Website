@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuddleboo - Baby Essentials</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background-color: #f7f9fc; color: #333; scroll-behavior: smooth; }
+        :root { --primary-color: #a7c5eb; --secondary-color: #e6b9c9; --dark-color: #333333; --light-color: #f7f9fc; }
+        .btn-primary, .btn-outline-primary.active, .btn-outline-primary:hover { background-color: var(--primary-color); border-color: var(--primary-color); color: var(--dark-color); }
+        .btn-outline-primary { border-color: var(--primary-color); color: var(--primary-color); }
+        .hero-section { background: linear-gradient(rgba(167, 197, 235, 0.8), rgba(230, 185, 201, 0.8)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWlyTT1rlLf1Q04-pCmLz2viAuGNbTkUudyA&s'); background-size: cover; background-position: center; color: white !important; }
+        .navbar-light { background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(5px); }
+        .navbar-brand { font-size: 1.5rem; color: var(--primary-color) !important; }
+        .nav-link { color: var(--dark-color) !important; }
+        .nav-link:hover { color: var(--primary-color) !important; }
+        .card { border-radius: 1rem; border: none; transition: transform 0.2s; background-color: #fff; }
+        .card:hover { transform: translateY(-5px); }
+        .product-image { max-width: 430px; height: 250px; object-fit: cover; border-top-left-radius: calc(1rem - 1px); border-top-right-radius: calc(1rem - 1px); }
+        .list-group-item { background-color: var(--light-color); transition: background-color 0.3s ease; }
+        #cart-items .list-group-item:hover { background-color: #f1f1f1; }
+        .form-control:focus { border-color: var(--primary-color); box-shadow: 0 0 0 0.25rem rgba(167, 197, 235, 0.25); }
+        .btn-group-sm > .btn, .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.875rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top p-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-primary fw-bold" href="#">👶 Cuddleboo</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#signup">Signup</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#signin">Signin</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cart"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-item-count">0</span>)</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+ 
+    <main class="container py-5 mt-5">
+        <section id="home" class="mb-5 text-center">
+            <div class="p-5 rounded-4 hero-section text-white">
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-4 mb-md-0">
+                        <h1 class="display-4 fw-bold mb-3">Welcome to Cuddleboo</h1>
+                        <p class="lead">Your one-stop shop for high-quality, adorable baby essentials. We believe in providing products that are not just safe and functional, but also stylish and comforting for your little one.</p>
+                        <a href="#products" class="btn btn-lg btn-outline-light mt-3">Explore Our Collection</a>
+                    </div>
+                    <div class="col-md-6"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJjbfCe2h6NgCtAo2t07eK0ZOvJXL1cTqZHw&s" alt="Baby Hero Image"></div>
+                </div>
+            </div>
+        </section>
+ 
+        <hr class="my-5">
+ 
+        <section id="products" class="mb-5">
+            <h2 class="text-center display-5 fw-bold mb-4">Our Products</h2>
+            <p class="text-center text-muted mb-5">From the softest organic clothing to the safest feeding accessories, every Cuddleboo product is designed with love and care for your baby's comfort and well-being. Browse our curated categories below.</p>
+            <div class="text-center mb-4">
+                <button class="btn btn-outline-primary filter-btn active" data-category="All">All</button>
+                <button class="btn btn-outline-primary filter-btn" data-category="Boy Clothing">Boy Clothing</button>
+                <button class="btn btn-outline-primary filter-btn" data-category="Girl Clothing">Girl Clothing</button>
+                <button class="btn btn-outline-primary filter-btn" data-category="Baby Food">Baby Food</button>
+                <button class="btn btn-outline-primary filter-btn" data-category="Bathing Products">Bathing Products</button>
+                <button class="btn btn-outline-primary filter-btn" data-category="Accessories">Accessories</button>
+                <button class="btn btn-outline-primary filter-btn" data-category="Toys">Toys</button>
+            </div>
+            <div id="product-list" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+        </section>
+ 
+        <hr class="my-5">
+ 
+        <section id="cart" class="mb-5">
+            <h2 class="text-center display-5 fw-bold mb-4">Your Shopping Cart</h2>
+            <p class="text-center text-muted mb-5">Review your selections, adjust quantities, or proceed to a secure checkout.</p>
+            <div class="row">
+                <div class="col-md-8">
+                    <div id="cart-items" class="list-group"></div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm rounded-4 mt-4 mt-md-0">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">Cart Summary</h5>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">Total Items: <span id="cart-total-items">0</span></li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center fw-bold text-success">Total Amount: Rs.<span id="cart-total-amount">0.00</span></li>
+                            </ul>
+                            <button id="checkout-btn" class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#checkoutModal">Proceed to Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <hr class="my-5">
+ 
+        <section id="signup" class="mb-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card shadow-sm rounded-4 p-4">
+                        <h2 class="card-title text-center mb-4">Create an Account</h2>
+                        <p class="text-center text-muted">Join the Cuddleboo family to track your orders, save your wishlist, and receive exclusive offers!</p>
+                        <form id="signup-form">
+                            <div class="mb-3">
+                                <label for="signup-email" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="signup-email" required><div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="signup-password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="signup-password" required minlength="6"><div class="invalid-feedback">Password must be at least 6 characters.</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center mt-4 d-none" id="signup-response-container">
+                <div class="col-md-6">
+                    <div class="card shadow-sm rounded-4 p-4">
+                        <h4 class="text-center">Sign Up Response</h4>
+                        <pre id="signup-json-output"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <hr class="my-5">
+ 
+        <section id="signin" class="mb-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card shadow-sm rounded-4 p-4">
+                        <h2 class="card-title text-center mb-4">Sign In</h2>
+                        <p class="text-center text-muted">Already a member? Sign in to manage your account and pick up where you left off.</p>
+                        <form id="signin-form">
+                            <div class="mb-3">
+                                <label for="signin-email" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="signin-email" required><div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="signin-password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="signin-password" required><div class="invalid-feedback">Please enter your password.</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center mt-4 d-none" id="signin-response-container">
+                <div class="col-md-6">
+                    <div class="card shadow-sm rounded-4 p-4">
+                        <h4 class="text-center">Sign In Response</h4>
+                        <pre id="signin-json-output"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+ 
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="checkoutModalLabel">Checkout Confirmation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body"><div id="checkout-message" class="text-center"></div></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const products = [
+                { id: 1, name: "Organic Cotton Bodysuit", category: "Boy Clothing", price: 800, image: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTH_OFyvjBKwM-3LnFbztNdbrEfAoTxaFNRoVuFKxmySRQX3p54GeDpW_eP760jN50isXiIDrxkBUrWqwZJynjsUeYiEy5CEOJIVrsCJ1X6r4OFOlKxoundTA1EJgHEyJMaCkRR0Vr9&usqp=CAc" },
+                { id: 2, name: "Pastel Ruffle Dress", category: "Girl Clothing", price: 1000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRo5D_LGwdUTnWI_ZocsU_EoT9Brc-biDFdQ&s" },
+                { id: 3, name: "Soft Squeaky Toy", category: "Toys", price: 600, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeOds3h88cpIyjLXg7WJB5OdIqZqhko7VZUw&s" },
+                { id: 4, name: "Tender Sweet Potato Puree", category: "Baby Food", price: 580, image: "https://m.media-amazon.com/images/I/71pRwn1r14L.UF350,350_QL80.jpg" },
+                { id: 5, name: "Bamboo Baby Towel", category: "Bathing Products", price: 400, image: "https://m.media-amazon.com/images/I/41RBGIuH-OL.QL92_SH45_SS200.jpg" },
+                { id: 6, name: "Silicone Teether", category: "Toys", price: 250, image: "https://baybee.co.in/cdn/shop/files/01_8ce0c0f2-373e-4220-b311-d307452a2a61_1400x.jpg?v=1735994907" },
+                { id: 7, name: "Newborn Mittens (2-pack)", category: "Accessories", price: 450, image: "https://m.media-amazon.com/images/I/615p5z+naQL.UY1100.jpg" },
+                { id: 8, name: "Baby Cereal with Iron", category: "Baby Food", price: 650, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKaBG9aPZd19MRbWafDqq7v4G3hL5qu202MA&s" },
+                { id: 9, name: "Gentle Tear-Free Shampoo", category: "Bathing Products", price: 500, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOBExLdQbzRel64HPpafV2bd29EIHOImHKDA&s" },
+                { id: 10, name: "Knitted Baby Cardigan", category: "Boy Clothing", price: 850, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLg4S4P-5rZu3at-AxWDb2yjkeRsglVvc9Yw&s" },
+                { id: 11, name: "Frilled Baby Top", category: "Girl Clothing", price: 450, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcRDQBgir96ZrOhuISn0VQSfx1-zLp0YYmQQ&s" },
+                { id: 12, name: "Pacifier Clip Holder", category: "Accessories", price: 150, image: "https://barintoys.com/wp-content/uploads/2020/02/guitar-all.jpg" }
+            ];
+
+            // Encryption function using Base64
+            const encryptData = (data) => {
+                try {
+                    // Use btoa() for Base64 encoding
+                    return btoa(data);
+                } catch (error) {
+                    // Handle Unicode characters by first encoding to URI component
+                    return btoa(unescape(encodeURIComponent(data)));
+                }
+            };
+ 
+            const renderProducts = (category = 'All') => {
+                const $productList = $('#product-list');
+                const filteredProducts = category === 'All' ? products : products.filter(p => p.category === category);
+                $productList.empty();
+ 
+                if (filteredProducts.length === 0) {
+                    $productList.html('<p class="text-center text-muted col-12">No products found in this category.</p>');
+                } else {
+                    const productCards = filteredProducts.map(product => `
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 shadow-sm rounded-4">
+                                <img src="${product.image}" class="card-img-top product-image" alt="${product.name}">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">${product.name}</h5>
+                                    <p class="card-text text-muted">${product.category}</p>
+                                    <p class="card-text fs-4 fw-bold mt-auto">Rs.${product.price.toFixed(2)}</p>
+                                    <button class="btn btn-primary mt-2 add-to-cart-btn" data-id="${product.id}">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    $productList.html(productCards);
+                }
+            };
+ 
+            const renderCart = () => {
+                const $cartItems = $('#cart-items');
+                $cartItems.empty();
+                let totalItems = 0;
+                let totalAmount = 0;
+ 
+                if (cart.length === 0) {
+                    $cartItems.html('<div class="text-center text-muted p-5">Your cart is empty. 🛒</div>');
+                } else {
+                    const cartItemsHtml = cart.map(item => {
+                        const itemTotal = item.price * item.quantity;
+                        totalItems += item.quantity;
+                        totalAmount += itemTotal;
+                        return `
+                            <li class="list-group-item d-flex justify-content-between align-items-center rounded-4 mb-2 p-3 shadow-sm">
+                                <div class="d-flex align-items-center">
+                                    <img src="${item.image}" alt="${item.name}" class="rounded-3 me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">${item.name}</h6>
+                                        <small class="text-muted">Rs.${item.price.toFixed(2)} each</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <div class="btn-group btn-group-sm me-2" role="group">
+                                        <button type="button" class="btn btn-outline-secondary btn-minus" data-id="${item.id}">-</button>
+                                        <span class="btn btn-light" style="width: 35px;">${item.quantity}</span>
+                                        <button type="button" class="btn btn-outline-secondary btn-plus" data-id="${item.id}">+</button>
+                                    </div>
+                                    <span class="fw-bold me-3 text-success">Rs.${itemTotal.toFixed(2)}</span>
+                                    <button type="button" class="btn btn-outline-danger btn-remove" data-id="${item.id}">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </div>
+                            </li>
+                        `;
+                    }).join('');
+                    $cartItems.html(cartItemsHtml);
+                }
+ 
+                $('#cart-item-count').text(totalItems);
+                $('#cart-total-items').text(totalItems);
+                $('#cart-total-amount').text(totalAmount.toFixed(2));
+                localStorage.setItem('cart', JSON.stringify(cart));
+            };
+ 
+            const updateCart = (productId, change) => {
+                const existingItem = cart.find(i => i.id === productId);
+                if (existingItem) {
+                    existingItem.quantity += change;
+                    if (existingItem.quantity <= 0) {
+                        cart = cart.filter(item => item.id !== productId);
+                    }
+                } else if (change > 0) {
+                    const productToAdd = products.find(p => p.id === productId);
+                    if (productToAdd) {
+                        cart.push({ ...productToAdd, quantity: 1 });
+                    }
+                }
+                renderCart();
+            };
+ 
+            const validateForm = ($form, fields) => {
+                $form.find('.invalid-feedback').hide().removeClass('is-invalid');
+                let isValid = true;
+                fields.forEach(field => {
+                    const $field = $(`#${field.id}`);
+                    const value = $field.val().trim();
+                    if (!value || (field.checkEmail && !/^\S+@\S+\.\S+$/.test(value)) || (field.checkMinLength && value.length < field.minLength)) {
+                        $field.addClass('is-invalid').siblings('.invalid-feedback').text(field.message).show();
+                        isValid = false;
+                    }
+                });
+                return isValid;
+            };
+ 
+            renderProducts();
+            renderCart();
+ 
+            $(document).on('click', '.add-to-cart-btn', e => updateCart($(e.currentTarget).data('id'), 1));
+            $(document).on('click', '.btn-plus', e => updateCart($(e.currentTarget).data('id'), 1));
+            $(document).on('click', '.btn-minus', e => updateCart($(e.currentTarget).data('id'), -1));
+            $(document).on('click', '.btn-remove', function() {
+                const productId = $(this).data('id');
+                cart = cart.filter(item => item.id !== productId);
+                renderCart();
+            });
+            $('.filter-btn').on('click', e => {
+                $('.filter-btn').removeClass('active');
+                $(e.currentTarget).addClass('active');
+                renderProducts($(e.currentTarget).data('category'));
+            });
+ 
+            $('#signup-form').on('submit', function(e) {
+                e.preventDefault();
+                const fields = [
+                    { id: 'signup-email', checkEmail: true, message: 'Please enter a valid email address.' },
+                    { id: 'signup-password', checkMinLength: true, minLength: 6, message: 'Password must be at least 6 characters.' }
+                ];
+                if (validateForm($(this), fields)) {
+                    // Simulate AJAX GET request with hardcoded data
+                    $.get('', function(data) {
+                        const responseData = {
+                            "status": "success",
+                            "message": "Account created successfully!",
+                            "user": {
+                                "email": encryptData($('#signup-email').val()),
+                                "password": encryptData($('#signup-password').val()),
+                                "id": "user_" + Math.random().toString(36).substr(2, 9),
+                               
+                            }
+                        };
+ 
+                        $('#signup-json-output').text(JSON.stringify(responseData, null, 2));
+                        $('#signup-response-container').removeClass('d-none');
+                    }).fail(function() {
+                        $('#signup-json-output').text(JSON.stringify({ 
+                            "status": "error", 
+                            "message": "Failed to create account.",
+                            "email": encryptData($('#signup-email').val()),
+                            "password": encryptData($('#signup-password').val()),
+                            
+                        }, null, 2));
+                        $('#signup-response-container').removeClass('d-none');
+                    });
+                }
+            });
+ 
+            $('#signin-form').on('submit', function(e) {
+                e.preventDefault();
+                const fields = [
+                    { id: 'signin-email', checkEmail: true, message: 'Please enter a valid email address.' },
+                    { id: 'signin-password', message: 'Please enter your password.' }
+                ];
+                if (validateForm($(this), fields)) {
+                    // Simulate AJAX GET request with hardcoded data
+                    $.get('', function(data) {
+                        const responseData = {
+                            "status": "success",
+                            "message": "Welcome back! You are now signed in.",
+                            "user": {
+                                "email": encryptData($('#signin-email').val()),
+                                "password": encryptData($('#signin-password').val()),
+                                "lastLogin": new Date().toISOString(),
+                            }
+                        };
+                        $('#signin-json-output').text(JSON.stringify(responseData, null, 2));
+                        $('#signin-response-container').removeClass('d-none');
+                    }).fail(function() {
+                        $('#signin-json-output').text(JSON.stringify({ 
+                            "status": "error", 
+                            "message": "Incorrect email or password.",
+                            "email": encryptData($('#signin-email').val()),
+                            "password": encryptData($('#signin-password').val()),
+                            
+                        }, null, 2));
+                        $('#signin-response-container').removeClass('d-none');
+                    });
+                }
+            });
+ 
+            $('#checkout-btn').on('click', function() {
+                if (cart.length === 0) {
+                    $('#checkout-message').html('<div class="alert alert-warning">Your cart is empty! Add some items before checking out.</div>');
+                    return;
+                }
+                const checkoutData = { cart: cart, total: $('#cart-total-amount').text() };
+                $.ajax({
+                    url: 'https://jsonplaceholder.typicode.com/users',
+                    method: 'POST',
+                    data: JSON.stringify(checkoutData),
+                    contentType: 'application/json',
+                    success: () => {
+                        $('#checkout-message').html('<div class="alert alert-success">Order placed successfully! Thank you for your purchase.</div>');
+                        cart = [];
+                        renderCart();
+                    },
+                    error: () => $('#checkout-message').html('<div class="alert alert-danger">An error occurred during checkout. Please try again later.</div>')
+                });
+            });
+        });
+    </script>
+</body>
+</html>
